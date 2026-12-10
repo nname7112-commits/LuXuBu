@@ -1,0 +1,57 @@
+name: Build LuXuBu APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Giải nén mã nguồn nếu có LuXuBu.zip
+        run: |
+          if [ -f LuXuBu.zip ]; then
+            mkdir -p _src && unzip -q -o LuXuBu.zip -d _src
+            SRC=$(dirname "$(find _src -name settings.gradle.kts | head -n1)")
+            echo "SRC=$SRC" >> "$GITHUB_ENV"
+          else
+            echo "SRC=." >> "$GITHUB_ENV"
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.7
+
+      - name: Build APK
+        working-directory: ${{ env.SRC }}
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Đặt tên APK
+        run: |
+          mkdir -p out
+          cp "$(find "$SRC" -path '*outputs/apk/debug/*.apk' | head -n1)" out/LuXuBu-v1.1a.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LuXuBu-v1.1a-apk
+          path: out/LuXuBu-v1.1a.apk
+
+      - name: Phát hành (tải APK ngay từ điện thoại)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.1a
+          name: LuXuBu v1.1a
+          files: out/LuXuBu-v1.1a.apk
