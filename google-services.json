@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "423120732866",
+    "project_id": "luxubu-caf36",
+    "storage_bucket": "luxubu-caf36.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:423120732866:android:f162aed50a7706949a315b",
+        "android_client_info": {
+          "package_name": "com.luxubu.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "423120732866-9pq612o1mdv187r0pcteeau94dr33lfa.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.luxubu.app",
+            "certificate_hash": "194e00e88b972d0b8414598fdc3ffd2278ebf417"
+          }
+        },
+        {
+          "client_id": "423120732866-t122neivinpo8a20ru4har9tvr39q36d.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBTS046tJLLI8BEj4zU5pGossRvLESR45Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "423120732866-t122neivinpo8a20ru4har9tvr39q36d.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
