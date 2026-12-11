@@ -28,6 +28,17 @@ jobs:
         run: |
           if [ -f google-services.json ]; then cp google-services.json "$SRC/app/google-services.json"; echo "Đã bật Firebase"; fi
 
+      - name: Nạp địa chỉ AI từ GitHub Secret AI_URL (nếu có)
+        env:
+          AI_URL: ${{ secrets.AI_URL }}
+          AI_KEY: ${{ secrets.AI_KEY }}
+        run: |
+          F="$SRC/app/src/main/assets/www/aikey.js"
+          : > "$F"
+          if [ -n "$AI_URL" ]; then printf "window.AI_URL = '%s';\n" "$AI_URL" >> "$F"; echo "Đã nạp AI_URL (khóa nằm ở máy chủ)"; fi
+          if [ -z "$AI_URL" ] && [ -n "$AI_KEY" ]; then printf "window.AI_KEY = '%s';\n" "$AI_KEY" >> "$F"; echo "Đã nạp AI_KEY trực tiếp"; fi
+          if [ -z "$AI_URL" ] && [ -z "$AI_KEY" ]; then echo "Chưa có AI_URL, AI sẽ chưa hoạt động"; fi
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
