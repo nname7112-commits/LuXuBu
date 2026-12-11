@@ -28,15 +28,18 @@ jobs:
         run: |
           if [ -f google-services.json ]; then cp google-services.json "$SRC/app/google-services.json"; echo "Đã bật Firebase"; fi
 
-      - name: Nạp địa chỉ AI từ GitHub Secret AI_URL (nếu có)
+      - name: Nạp cấu hình AI và Cloudinary từ GitHub Secrets (nếu có)
         env:
           AI_URL: ${{ secrets.AI_URL }}
           AI_KEY: ${{ secrets.AI_KEY }}
+          CLD_NAME: ${{ secrets.CLD_NAME }}
+          CLD_PRESET: ${{ secrets.CLD_PRESET }}
         run: |
           F="$SRC/app/src/main/assets/www/aikey.js"
           : > "$F"
           if [ -n "$AI_URL" ]; then printf "window.AI_URL = '%s';\n" "$AI_URL" >> "$F"; echo "Đã nạp AI_URL (khóa nằm ở máy chủ)"; fi
           if [ -z "$AI_URL" ] && [ -n "$AI_KEY" ]; then printf "window.AI_KEY = '%s';\n" "$AI_KEY" >> "$F"; echo "Đã nạp AI_KEY trực tiếp"; fi
+          if [ -n "$CLD_NAME" ] && [ -n "$CLD_PRESET" ]; then printf "window.CLD_NAME = '%s';\nwindow.CLD_PRESET = '%s';\n" "$CLD_NAME" "$CLD_PRESET" >> "$F"; echo "Đã nạp Cloudinary"; else echo "Chưa có CLD_NAME / CLD_PRESET: chưa gửi được video, tệp, thoại"; fi
           if [ -z "$AI_URL" ] && [ -z "$AI_KEY" ]; then echo "Chưa có AI_URL, AI sẽ chưa hoạt động"; fi
 
       - uses: actions/setup-java@v4
@@ -55,16 +58,16 @@ jobs:
       - name: Đặt tên APK
         run: |
           mkdir -p out
-          cp "$(find "$SRC" -path '*outputs/apk/debug/*.apk' | head -n1)" out/LuXuBu-v1.2a.apk
+          cp "$(find "$SRC" -path '*outputs/apk/debug/*.apk' | head -n1)" out/LuXuBu-v1.4a.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: LuXuBu-v1.2a-apk
-          path: out/LuXuBu-v1.2a.apk
+          name: LuXuBu-v1.4a-apk
+          path: out/LuXuBu-v1.4a.apk
 
       - name: Phát hành (tải APK ngay từ điện thoại)
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2a
-          name: LuXuBu v1.2a
-          files: out/LuXuBu-v1.2a.apk
+          tag_name: v1.4a
+          name: LuXuBu v1.4a
+          files: out/LuXuBu-v1.4a.apk
