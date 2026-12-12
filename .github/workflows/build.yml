@@ -58,16 +58,16 @@ jobs:
       - name: Đặt tên APK
         run: |
           mkdir -p out
-          cp "$(find "$SRC" -path '*outputs/apk/debug/*.apk' | head -n1)" out/LuXuBu-v1.6a.apk
+          cp "$(find "$SRC" -path '*outputs/apk/debug/*.apk' | head -n1)" out/LuXuBu-v1.7a.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: LuXuBu-v1.6a-apk
-          path: out/LuXuBu-v1.6a.apk
+          name: LuXuBu-v1.7a-apk
+          path: out/LuXuBu-v1.7a.apk
 
       - name: Phát hành (tải APK ngay từ điện thoại)
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.6a
-          name: LuXuBu v1.6a
-          files: out/LuXuBu-v1.6a.apk
+          tag_name: v1.7a
+          name: LuXuBu v1.7a
+          files: out/LuXuBu-v1.7a.apk
